@@ -32,12 +32,13 @@ Available for NeoForge, Forge and Fabric.
 ## Requirements
 
 | | NeoForge | Forge | Fabric |
-|---|---|---|---|
-| Minecraft | 1.21.1 | 1.21.1 | 1.21 or 1.21.1 |
-| Loader | NeoForge 21.1.1 or newer | Forge 52.0.0 or newer | Fabric Loader 0.15.11 or newer |
-| Jar | `ignoredworkstations-neoforge-1.21.1-<version>.jar` | `ignoredworkstations-forge-1.21.1-<version>.jar` | `ignoredworkstations-fabric-1.21-1.21.1-<version>.jar` |
+| --- | --- | --- | --- |
+| Minecraft | 26.4 | 26.4 | 26.4 |
+| Loader | NeoForge 26.4.0.0 or newer | Forge 67.0.0 or newer | Fabric Loader 0.20.1 or newer |
+| Jar | `ignoredworkstations-neoforge-26.4-<version>.jar` | `ignoredworkstations-forge-26.4-<version>.jar` | `ignoredworkstations-fabric-26.4-<version>.jar` |
 
-On Minecraft 1.21.1, NeoForge and Forge are separate loaders that do not run each other's mods, so each has its own jar. Pick the jar that matches your server's loader. Fabric API is not needed.
+On Minecraft 26.4, NeoForge and Forge are separate loaders that do not run each other's mods, so each has its own jar. Pick the jar that matches your server's loader. Fabric API is not needed.
+
 
 ### Client and server
 
@@ -53,7 +54,7 @@ In singleplayer, install it in your own game; the built-in server runs it.
 
 ## Removing the mod
 
-The world opens normally and every workstation is an ordinary job site again, because the mod does not change the blocks or remove the game's own job site records. The mod's data stays in the world folder (`data/ignoredworkstations.dat` of each dimension); vanilla ignores it, and it does no harm. If you install the mod again, marks on blocks that have not changed work again. Marks are stored by position and the mod cannot see changes made while it is removed, so if a workstation was broken and the same type of block was placed at that spot in the meantime, the new block counts as marked. Use an axe to remove the mark.
+The world opens normally and every workstation is an ordinary job site again, because the mod does not change the blocks or remove the game's own job site records. The mod's data stays in the world folder (`dimensions/minecraft/overworld/data/ignoredworkstations/marks.dat`, and the same file for each other dimension); vanilla ignores it, and it does no harm. If you install the mod again, marks on blocks that have not changed work again. Marks are stored by position and the mod cannot see changes made while it is removed, so if a workstation was broken and the same type of block was placed at that spot in the meantime, the new block counts as marked. Use an axe to remove the mark.
 
 ## Compatibility
 
@@ -72,3 +73,4 @@ The jars are written to `neoforge/build/libs/`, `forge/build/libs/` and `fabric/
 ## License
 
 MIT.
+

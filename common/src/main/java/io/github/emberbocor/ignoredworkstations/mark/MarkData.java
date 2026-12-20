@@ -1,18 +1,26 @@
 package io.github.emberbocor.ignoredworkstations.mark;
 
+import com.mojang.serialization.Codec;
 import io.github.emberbocor.ignoredworkstations.IgnoredWorkstations;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
+import java.util.Arrays;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.saveddata.SavedDataType;
 
 final class MarkData extends SavedData {
-    // Vanilla needs a data fix type; this one has no fixes for data saved by the running version.
-    private static final SavedData.Factory<MarkData> FACTORY =
-            new SavedData.Factory<>(MarkData::new, MarkData::load, DataFixTypes.SAVED_DATA_RANDOM_SEQUENCES);
+    private static final Codec<MarkData> CODEC = Codec.LONG_STREAM
+            .fieldOf("positions")
+            .codec()
+            .xmap(
+                    stream -> new MarkData(new LongOpenHashSet(stream.toArray())),
+                    data -> Arrays.stream(data.positions.toLongArray())
+            );
+
+    private static final SavedDataType<MarkData> TYPE =
+            new SavedDataType<>(Identifier.fromNamespaceAndPath(IgnoredWorkstations.MODID, "marks"), MarkData::new, CODEC, null);
 
     private final LongSet positions;
 
@@ -25,7 +33,7 @@ final class MarkData extends SavedData {
     }
 
     static MarkData get(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(FACTORY, IgnoredWorkstations.MODID);
+        return level.getDataStorage().computeIfAbsent(TYPE);
     }
 
     boolean isEmpty() {
@@ -47,14 +55,5 @@ final class MarkData extends SavedData {
             setDirty();
         }
     }
-
-    @Override
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
-        tag.putLongArray("positions", positions.toLongArray());
-        return tag;
-    }
-
-    private static MarkData load(CompoundTag tag, HolderLookup.Provider registries) {
-        return new MarkData(new LongOpenHashSet(tag.getLongArray("positions")));
-    }
 }
+
